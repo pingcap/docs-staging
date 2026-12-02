@@ -117,7 +117,12 @@ When you restore a TiDB Cloud Premium backup, TiDB Cloud checks its encryption m
 
 For a CMEK-protected TiDB Cloud Premium backup, you cannot select another key or disable CMEK for the restored instance, and the restore must stay in the original cloud provider and region.
 
-When restoring a CMEK-protected TiDB Cloud Dedicated backup to a new TiDB Cloud Premium instance (cross-plan restore) in the same cloud provider and region, TiDB Cloud uses the original TiDB Cloud Dedicated key to decrypt the source backup and re-encrypts the data with a registered TiDB Cloud Premium key for the new instance. Keep the original TiDB Cloud Dedicated key active and authorized for decryption, and select a registered TiDB Cloud Premium key in the same cloud provider and region (which can be the same key or a different key). For more information about supported restore sources and steps, see [Backup and Restore for TiDB Cloud Premium](/tidb-cloud/premium/backup-and-restore-premium.md).
+For a cross-plan restore from a TiDB Cloud Essential or TiDB Cloud Dedicated backup to a new TiDB Cloud Premium instance in the same AWS region, the source plan determines how the new instance is encrypted:
+
+- **TiDB Cloud Essential**: the new instance inherits the backup's database-layer encryption setting. If the backup uses a service-managed encryption key (SMEK), the new instance uses the same key. You cannot select a different key during restore, including a customer-managed encryption key (CMEK). If database-layer encryption was off, it stays off during restore.
+- **TiDB Cloud Dedicated**: if the source backup uses a CMEK, keep the original key enabled and authorized so TiDB Cloud can read the backup, regardless of the encryption setting selected for the new instance. You can leave Enhanced Data Encryption off on the new instance and use only the default storage-layer encryption, or enable database-layer encryption. To use CMEK on the new instance, select a key registered for TiDB Cloud Premium in the same AWS region. You can register and authorize the original key for TiDB Cloud Premium or select a different registered key.
+
+For the restore steps, see [Restore backups from a different plan type](/tidb-cloud/premium/backup-and-restore-premium.md#restore-backups-from-a-different-plan-type).
 
 > **Warning:**
 >
