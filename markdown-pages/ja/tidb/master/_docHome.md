@@ -126,12 +126,6 @@ TiDB やさまざまなユースケースについて解説する短い動画の
 
 </DocHomeCard>
 
-<DocHomeCard href="https://ossinsight.io/" label="OSS Insight" icon="global-tidb-ossinsight">
-
-TiDB Cloud を活用した、あらゆる GitHub リポジトリの詳細な分析を提供する強力なインサイトツールです。
-
-</DocHomeCard>
-
 <DocHomeCard href="https://play.tidbcloud.com/?utm_source=docs&utm_medium=home_more_resources" label="Playground" icon="global-tidb-playground">
 
 登録不要で TiDB の機能を体験できます。
