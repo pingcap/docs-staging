@@ -117,7 +117,12 @@ TiDB Cloud Premium バックアップを復元する際、TiDB Cloud はその�
 
 CMEK で保護された TiDB Cloud Premium バックアップでは、復元先インスタンスに別のキーを選択したり、CMEK を無効化したりすることはできず、復元は元のクラウドプロバイダーおよびリージョン内で行う必要があります。
 
-CMEK で保護された TiDB Cloud Dedicated バックアップを、同じクラウドプロバイダーおよびリージョン内の新しい TiDB Cloud Premium インスタンスに復元する場合（クロスプラン復元）、TiDB Cloud は元の TiDB Cloud Dedicated キーを使用してソースバックアップを復号し、新しいインスタンス用に登録済みの TiDB Cloud Premium キーでデータを再暗号化します。元の TiDB Cloud Dedicated キーは復号のために有効かつ認可済みのまま維持し、同じクラウドプロバイダーおよびリージョン内の登録済み TiDB Cloud Premium キーを選択してください（同じキーでも別のキーでもかまいません）。サポートされる復元元と手順の詳細は、[Backup and Restore for TiDB Cloud Premium](/tidb-cloud/premium/backup-and-restore-premium.md) を参照してください。
+同じ AWS リージョン内で TiDB Cloud Essential または TiDB Cloud Dedicated のバックアップを新しい TiDB Cloud Premium インスタンスにクロスプラン復元する場合、ソースプランによって新しいインスタンスの暗号化方法が決まります。
+
+- **TiDB Cloud Essential**: 新しいインスタンスは、バックアップのデータベースレイヤー暗号化設定を継承します。バックアップでサービス管理暗号化キー（SMEK）を使用している場合、新しいインスタンスは同じキーを使用します。復元中に、カスタマー管理暗号化キー（CMEK）を含む別のキーを選択することはできません。データベースレイヤー暗号化がオフだった場合、復元中もオフのままです。
+- **TiDB Cloud Dedicated**: ソースバックアップで CMEK を使用している場合、新しいインスタンスに対して選択した暗号化設定に関係なく、TiDB Cloud がバックアップを読み取れるように、元のキーを有効かつ認可された状態に保ってください。新しいインスタンスでは、Enhanced Data Encryption をオフのままにしてデフォルトのストレージレイヤー暗号化のみを使用することも、データベースレイヤー暗号化を有効にすることもできます。新しいインスタンスで CMEK を使用するには、同じ AWS リージョン内で TiDB Cloud Premium 用に登録されたキーを選択します。元のキーを TiDB Cloud Premium 用に登録して認可することも、別の登録済みキーを選択することもできます。
+
+復元手順については、[異なるプランタイプからバックアップを復元する](/tidb-cloud/premium/backup-and-restore-premium.md#restore-backups-from-a-different-plan-type)を参照してください。
 
 > **Warning:**
 >
