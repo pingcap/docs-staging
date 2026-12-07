@@ -1,4 +1,4 @@
-import { genDest, writeContent } from './utils.js'
+import { genDest, safeDest, writeContent } from './utils.js'
 
 import { compare, http } from './http.js'
 import fs from 'fs'
@@ -18,7 +18,7 @@ import sig from 'signale'
  */
 export async function handleSync(metaInfo, destDir, options) {
   const { repo, base, head } = metaInfo
-  const { ignore = [], pipelines = [], dryRun } = options
+  const { ignore = [], pipelines = [], dryRun, root = destDir } = options
 
   let files
   try {
@@ -49,7 +49,7 @@ export async function handleSync(metaInfo, destDir, options) {
         return;
       }
 
-      const dest = genDest(repo, filename, destDir, true)
+      const dest = safeDest(root, genDest(repo, filename, destDir, true))
 
       switch (status) {
         case 'added':
@@ -70,7 +70,7 @@ export async function handleSync(metaInfo, destDir, options) {
         case 'renamed':
           writeContent(download_url, dest, pipelines)
 
-          const previous = genDest(repo, previous_filename, destDir)
+          const previous = safeDest(root, genDest(repo, previous_filename, destDir, true))
           fs.unlink(previous, err => {
             if (err) {
               sig.error(`Fail to unlink ${previous}: ${err}`)
