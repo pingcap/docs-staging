@@ -212,6 +212,11 @@ jobs:
           yarn download:dm:all
           yarn download:tidb-operator:all
 
+      - name: Sync Filesystem console auditing references
+        run: |
+          node scripts/sync-filesystem-console-auditing.test.js
+          node scripts/sync-filesystem-console-auditing.js
+
       - name: Sync tooltip terms
         if: ${{ inputs.repo == 'pingcap/docs' && inputs.branch == 'master' }}
         env:
