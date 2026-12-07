@@ -18,11 +18,11 @@ function test(name, run) {
   }
 }
 
-function fixture(root, language, toc, content = `${language} audit content`) {
+function fixture(root, language, toc, content = `${language} audit content`, doc = filename) {
   const filesystemRoot = path.join(root, language, "tidb-cloud-filesystem/master");
   const tocPath = path.join(filesystemRoot, "TOC-tidb-cloud-filesystem.md");
-  const targetPath = path.join(filesystemRoot, "tidb-cloud-filesystem", filename);
-  const sourcePath = path.join(root, language, "tidbcloud/master/tidb-cloud", filename);
+  const targetPath = path.join(filesystemRoot, "tidb-cloud-filesystem", doc);
+  const sourcePath = path.join(root, language, "tidbcloud/master/tidb-cloud", doc);
   fs.mkdirSync(filesystemRoot, { recursive: true });
   fs.mkdirSync(path.dirname(sourcePath), { recursive: true });
   fs.writeFileSync(tocPath, toc);
@@ -92,4 +92,25 @@ test("plain text and similarly named files do not trigger copying", (root) => {
   syncSharedConsoleDocsToFilesystem(root);
   assert.strictEqual(fs.readFileSync(item.tocPath, "utf8"), toc);
   assert(!fs.existsSync(item.targetPath));
+});
+
+test("multiple configured docs are copied only where each TOC references them", (root) => {
+  const second = "manage-api-keys.md";
+  const filenames = [filename, second];
+  for (const language of ["en", "zh", "ja"]) {
+    const toc = `- [Audit](${sourceLink})\n- [API keys](/tidb-cloud/${second})\n- [Other](/tidb-cloud/unlisted.md)\n`;
+    const audit = fixture(root, language, toc);
+    const keys = fixture(root, language, toc, `${language} API keys`, second);
+    syncSharedConsoleDocsToFilesystem(root, filenames);
+    assert.strictEqual(fs.readFileSync(keys.targetPath, "utf8"), `${language} API keys`);
+    assert.strictEqual(fs.readFileSync(audit.tocPath, "utf8"), toc
+      .replace(sourceLink, targetLink)
+      .replace(`/tidb-cloud/${second}`, `/tidb-cloud-filesystem/${second}`));
+
+    fs.writeFileSync(audit.tocPath, `- [Audit](${sourceLink})\n`);
+    syncSharedConsoleDocsToFilesystem(root, filenames);
+    assert(fs.existsSync(audit.targetPath));
+    assert(!fs.existsSync(keys.targetPath));
+    assert(fs.existsSync(keys.sourcePath));
+  }
 });
