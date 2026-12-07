@@ -20,6 +20,8 @@ on:
         required: false
 
 env:
+  INPUT_REPO: ${{ inputs.repo }}
+  INPUT_BRANCH: ${{ inputs.branch }}
   DOCS_STAGING_PREVIEW_BRANCH: premium-preview
 
 concurrency: ${{ github.workflow }}-${{ inputs.repo }}-${{ inputs.branch }}
@@ -39,6 +41,14 @@ jobs:
           node-version: 16
           cache: "yarn"
 
+      - name: Validate inputs
+        run: |
+          # Branch names are interpolated into filesystem paths that get rm -rf'ed.
+          if ! [[ "${INPUT_BRANCH}" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]] || [[ "${INPUT_BRANCH}" == *..* ]]; then
+            echo "::error::Invalid branch name: ${INPUT_BRANCH}"
+            exit 1
+          fi
+
       - run: yarn
       - name: Init git info
         run: |
@@ -51,7 +61,7 @@ jobs:
         env:
           GITHUB_AUTHORIZATION_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
-          yarn download:tidb-cloud:en --ref ${{ inputs.branch }}
+          yarn download:tidb-cloud:en --ref "${INPUT_BRANCH}"
 
       - name: Update all folder
         if: ${{ inputs.full }}
@@ -59,7 +69,7 @@ jobs:
           GITHUB_AUTHORIZATION_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
           sudo rm -fr ./markdown-pages/*
-          yarn download:tidb-cloud:en --ref ${{ inputs.branch }}
+          yarn download:tidb-cloud:en --ref "${INPUT_BRANCH}"
 
       - name: Git commit
         run: |
@@ -70,7 +80,7 @@ jobs:
           then
             git status
           else
-            git commit -m "update MD by dispatch event ${{ inputs.repo }} ${{ inputs.branch }}"
+            git commit -m "update MD by dispatch event ${INPUT_REPO} ${INPUT_BRANCH}"
           fi
 
       - name: Git push
