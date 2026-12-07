@@ -1,4 +1,5 @@
 import replaceStream from "replacestream";
+import { formatError } from "./redact.js";
 
 export const getVariablesFromZip = (zip, filePath) => {
   let variables = {};
@@ -10,7 +11,7 @@ export const getVariablesFromZip = (zip, filePath) => {
     );
     variables = JSON.parse(variablesEntry.getData().toString());
   } catch (error) {
-    console.error("Read variables error: ", error);
+    console.error("Read variables error:", formatError(error));
   }
 
   return variables;

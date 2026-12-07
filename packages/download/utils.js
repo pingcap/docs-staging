@@ -1,4 +1,5 @@
 import { getContent, http, getArchiveFile } from "./http.js";
+import { formatError } from "./redact.js";
 import stream, { pipeline } from "stream";
 
 import fs from "fs";
@@ -74,7 +75,7 @@ export async function retrieveAllMDs(
     } catch (error) {
       sig.warn(
         "Failed to get variables.json from root directory:",
-        error.message
+        formatError(error)
       );
     }
   }
@@ -169,7 +170,7 @@ export async function writeContent(download_url, destPath, pipelines = []) {
 
   pipeline(readableStream, ...pipelines.map((p) => p()), writeStream, (err) => {
     if (err) {
-      sig.error("Pipeline failed:", err);
+      sig.error("Pipeline failed:", formatError(err));
     }
   });
 }
@@ -183,7 +184,7 @@ export async function writeContent(download_url, destPath, pipelines = []) {
 function writeFile(targetPath, contents, pipelines) {
   fs.mkdir(path.dirname(targetPath), { recursive: true }, function (err) {
     if (err) {
-      sig.error("write file error", entryName, `${err}`);
+      sig.error("write file error", targetPath, formatError(err));
     }
 
     const readableStream = stream.Readable.from(contents);
@@ -196,7 +197,7 @@ function writeFile(targetPath, contents, pipelines) {
       writeStream,
       (err) => {
         if (err) {
-          sig.error("Pipeline failed:", err);
+          sig.error("Pipeline failed:", formatError(err));
         }
       }
     );
@@ -259,7 +260,7 @@ export async function retrieveTiDBMDsFromZip(
       );
     });
   } catch (error) {
-    sig.error(`unzip ${archiveFileName} error`, error);
+    sig.error(`unzip ${archiveFileName} error`, formatError(error));
     if (retry <= 0) {
       throw error;
     }
@@ -346,7 +347,7 @@ export async function retrieveCloudMDsFromZip(
       }
     });
   } catch (error) {
-    sig.error(`unzip ${archiveFileName} error`, error);
+    sig.error(`unzip ${archiveFileName} error`, formatError(error));
     if (retry <= 0) {
       throw error;
     }
@@ -367,7 +368,7 @@ export const copySingleFileSync = (srcPath, destPath) => {
 
     fs.copyFileSync(srcPath, destPath);
   } catch (error) {
-    console.log(error);
+    sig.error(formatError(error));
   }
 };
 
@@ -395,7 +396,7 @@ export const copyDirectorySync = (srcPath, destPath) => {
       copySingleFileSync(filePath, destPath + relativePath);
     });
   } catch (error) {
-    console.log(error);
+    sig.error(formatError(error));
   }
 };
 

@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import nPath, { resolve } from "path";
 import sig from "signale";
 import fs from "fs";
+import { formatError, installErrorSanitizer } from "./redact.js";
 
 dotenv.config();
 
@@ -21,6 +22,9 @@ export const http = axios.create({
       }
     : defaultHeaders,
 });
+// Strip config/headers/raw request from AxiosErrors so the token never
+// reaches logs or unhandled-rejection output.
+installErrorSanitizer(http);
 
 export function getContent(repo, ref, path) {
   const url = nPath.join(`/repos/${repo}/contents`, path);
@@ -43,16 +47,12 @@ export function compare(repo, base, head) {
 }
 
 export function downloadFile(reqUrl, fileName = "") {
-  return axios({
+  // Use the shared instance (absolute reqUrl overrides baseURL) so the
+  // error sanitizer interceptor applies here too.
+  return http({
     method: "GET",
     url: reqUrl,
     responseType: "stream",
-    headers: GITHUB_AUTHORIZATION_TOKEN
-      ? {
-          ...defaultHeaders,
-          Authorization: `token ${GITHUB_AUTHORIZATION_TOKEN}`,
-        }
-      : defaultHeaders,
   })
     .then((res) => {
       if (res.status == 200) {
@@ -71,12 +71,12 @@ export function downloadFile(reqUrl, fileName = "") {
           });
 
           writeStream.on("error", (err) => {
-            sig.error("Failed to save file: ", err);
+            sig.error("Failed to save file:", formatError(err));
             reject(err);
           });
 
           res.data.on("error", (err) => {
-            sig.error("Failed to download data: ", err);
+            sig.error("Failed to download data:", formatError(err));
             reject(err);
           });
         });
@@ -85,7 +85,7 @@ export function downloadFile(reqUrl, fileName = "") {
       }
     })
     .catch((err) => {
-      sig.error("Error ", err);
+      sig.error("Download failed:", formatError(err));
     });
 }
 
