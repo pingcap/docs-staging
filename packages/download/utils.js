@@ -4,6 +4,7 @@ import stream, { pipeline } from "stream";
 
 import fs from "fs";
 import path from "path";
+import nPath from "path";
 import sig from "signale";
 import AdmZip from "adm-zip";
 
@@ -123,6 +124,25 @@ export async function retrieveAllMDs(
 }
 
 /**
+ * Resolve the final output dir and make sure it stays strictly inside `root`.
+ * Inputs (CLI args, CI inputs, GitHub compare API filenames) end up in
+ * rimraf/unlink/write calls, so a value like "../../.." must never escape the destination.
+ */
+export function safeDest(root, target) {
+  const resolved = nPath.resolve(target);
+  const rel = nPath.relative(root, resolved);
+  if (
+    !rel ||
+    rel === ".." ||
+    rel.startsWith(`..${nPath.sep}`) ||
+    nPath.isAbsolute(rel)
+  ) {
+    throw new Error(`Refusing to use ${resolved}: not inside ${root}`);
+  }
+  return resolved;
+}
+
+/**
  * Generate destination. If a path is provided, special handling will be performed.
  *
  * @export
@@ -137,7 +157,12 @@ export function genDest(repo, path, destDir, sync) {
     const pathWithoutLang = pathArr.slice(1).join("/");
 
     if (sync) {
-      destDir = destDir.replace("en", lang);
+      // Only swap the language segment (".../en/<doc>/..."), not the first
+      // "en" substring anywhere in the absolute path (e.g. "/home/ken/...").
+      destDir = destDir.replace(
+        /([\\/])en([\\/](?:tidb-data-migration|tidb-in-kubernetes)(?:[\\/]|$))/,
+        `$1${lang}$2`
+      );
     }
 
     return `${destDir}${pathWithoutLang ? "/" + pathWithoutLang : ""}`;
