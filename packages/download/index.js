@@ -52,6 +52,25 @@ function renameDoc(repo) {
   }
 }
 
+/**
+ * Resolve the final output dir and make sure it stays strictly inside `root`.
+ * ref/path/lang come from CLI args (and CI inputs), and the result is passed to
+ * rimraf.sync, so a value like "../../.." must never escape the destination.
+ */
+function safeDest(root, target) {
+  const resolved = nPath.resolve(target);
+  const rel = nPath.relative(root, resolved);
+  if (
+    !rel ||
+    rel === ".." ||
+    rel.startsWith(`..${nPath.sep}`) ||
+    nPath.isAbsolute(rel)
+  ) {
+    throw new Error(`Refusing to use ${resolved}: not inside ${root}`);
+  }
+  return resolved;
+}
+
 export function download(argv) {
   const { repo, path, ref, destination, config, dryRun } = argv;
   const dest = nPath.resolve(destination);
@@ -59,11 +78,11 @@ export function download(argv) {
 
   switch (repo) {
     case "pingcap/docs-cn":
-      const docsCnDestPath = genDest(
+      const docsCnDestPath = safeDest(dest, genDest(
         repo,
         path,
         nPath.resolve(dest, `${repo.endsWith("-cn") ? "zh" : "en"}/tidb/${ref}`)
-      );
+      ));
       rimraf.sync(docsCnDestPath);
       retrieveTiDBMDsFromZip(
         {
@@ -81,11 +100,11 @@ export function download(argv) {
         refDataList.shift();
         const refLang = refDataList.shift();
         const refVer = refDataList.join("-");
-        const docsDestPath = genDest(
+        const docsDestPath = safeDest(dest, genDest(
           repo,
           path,
           nPath.resolve(dest, `${refLang}/tidb/${refVer}`)
-        );
+        ));
         rimraf.sync(docsDestPath);
         retrieveTiDBMDsFromZip(
           {
@@ -97,14 +116,14 @@ export function download(argv) {
           options
         );
       } else {
-        const docsDestPath = genDest(
+        const docsDestPath = safeDest(dest, genDest(
           repo,
           path,
           nPath.resolve(
             dest,
             `${repo.endsWith("-cn") ? "zh" : "en"}/tidb/${ref}`
           )
-        );
+        ));
         rimraf.sync(docsDestPath);
         retrieveTiDBMDsFromZip(
           {
@@ -128,11 +147,11 @@ export function download(argv) {
       }
 
       const name = renameDoc(repo);
-      const dmOpDestPath = genDest(
+      const dmOpDestPath = safeDest(dest, genDest(
         repo,
         path,
         nPath.resolve(dest, `${path.split("/")[0]}/${name}/${ref}`)
-      );
+      ));
       rimraf.sync(dmOpDestPath);
 
       retrieveAllMDs(
@@ -281,11 +300,11 @@ export function filterCloud(argv) {
   } = argv;
   const dest = nPath.resolve(destination);
   const options = genOptions(repo, config, dryRun);
-  const docsDestPath = genDest(
+  const docsDestPath = safeDest(dest, genDest(
     repo,
     path,
     nPath.resolve(dest, `${lang}/tidbcloud/master`)
-  );
+  ));
   rimraf.sync(docsDestPath);
   retrieveCloudMDsFromZip(
     {
