@@ -4,7 +4,19 @@ import { clean, download, gen, sync, filterCloud } from './index.js'
 
 import { hideBin } from 'yargs/helpers'
 import sig from 'signale'
+import { formatError, redactObject } from './redact.js'
 import yargs from 'yargs'
+
+// Errors from un-awaited download/sync promises would otherwise be printed by
+// Node with util.inspect, which can expose request headers (the token).
+process.on('unhandledRejection', err => {
+  sig.fatal(formatError(err, { withStack: true }))
+  process.exit(1)
+})
+process.on('uncaughtException', err => {
+  sig.fatal(formatError(err, { withStack: true }))
+  process.exit(1)
+})
 
 const argv = yargs(hideBin(process.argv))
   .command(
@@ -107,7 +119,7 @@ const argv = yargs(hideBin(process.argv))
   .wrap(120).argv
 
 if (argv.debug) {
-  sig.debug('Argv:', argv)
+  sig.debug('Argv:', redactObject(argv))
 }
 switch (argv._[0]) {
   case 'download':
