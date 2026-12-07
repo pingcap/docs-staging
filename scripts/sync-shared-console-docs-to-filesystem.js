@@ -5,7 +5,7 @@ const filename = "tidb-cloud-console-auditing.md";
 const sourceLink = `/tidb-cloud/${filename}`;
 const targetLink = `/tidb-cloud-filesystem/${filename}`;
 
-function syncFilesystemConsoleAuditing(markdownRoot) {
+function syncSharedConsoleDocsToFilesystem(markdownRoot) {
   for (const language of ["en", "zh", "ja"]) {
     const filesystemRoot = path.join(markdownRoot, language, "tidb-cloud-filesystem", "master");
     const tocPath = path.join(filesystemRoot, "TOC-tidb-cloud-filesystem.md");
@@ -44,7 +44,7 @@ function syncFilesystemConsoleAuditing(markdownRoot) {
 }
 
 if (require.main === module) {
-  syncFilesystemConsoleAuditing(path.resolve(__dirname, "../markdown-pages"));
+  syncSharedConsoleDocsToFilesystem(path.resolve(__dirname, "../markdown-pages"));
 }
 
-module.exports = { syncFilesystemConsoleAuditing };
+module.exports = { syncSharedConsoleDocsToFilesystem };
