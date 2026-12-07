@@ -1,5 +1,6 @@
 import {
   genDest,
+  safeDest,
   imageCDNs,
   retrieveAllMDs,
   retrieveTiDBMDsFromZip,
@@ -50,25 +51,6 @@ function renameDoc(repo) {
     case "pingcap/docs-tidb-operator":
       return "tidb-in-kubernetes";
   }
-}
-
-/**
- * Resolve the final output dir and make sure it stays strictly inside `root`.
- * ref/path/lang come from CLI args (and CI inputs), and the result is passed to
- * rimraf.sync, so a value like "../../.." must never escape the destination.
- */
-function safeDest(root, target) {
-  const resolved = nPath.resolve(target);
-  const rel = nPath.relative(root, resolved);
-  if (
-    !rel ||
-    rel === ".." ||
-    rel.startsWith(`..${nPath.sep}`) ||
-    nPath.isAbsolute(rel)
-  ) {
-    throw new Error(`Refusing to use ${resolved}: not inside ${root}`);
-  }
-  return resolved;
 }
 
 export function download(argv) {
@@ -192,7 +174,7 @@ export const clean = rimraf;
 export function sync(argv) {
   const { repo, ref, base, head, destination, config, dryRun } = argv;
   const dest = nPath.resolve(destination);
-  const options = genOptions(repo, config, dryRun);
+  const options = { ...genOptions(repo, config, dryRun), root: dest };
 
   switch (repo) {
     case "pingcap/docs":
@@ -208,7 +190,7 @@ export function sync(argv) {
             base,
             head,
           },
-          nPath.resolve(dest, `${refLang}/tidb/${refVer}`),
+          safeDest(dest, nPath.resolve(dest, `${refLang}/tidb/${refVer}`)),
           options
         );
       } else {
@@ -219,7 +201,7 @@ export function sync(argv) {
             base,
             head,
           },
-          nPath.resolve(dest, `en/tidb/${ref}`),
+          safeDest(dest, nPath.resolve(dest, `en/tidb/${ref}`)),
           options
         );
       }
@@ -232,10 +214,10 @@ export function sync(argv) {
           base,
           head,
         },
-        nPath.resolve(
+        safeDest(dest, nPath.resolve(
           dest,
           `${repo.endsWith("-cn") ? "zh" : "en"}/tidb/${ref}`
-        ),
+        )),
         options
       );
       break;
@@ -250,7 +232,7 @@ export function sync(argv) {
           base,
           head,
         },
-        nPath.resolve(dest, `en/${name}/${ref}`), // use en as a placeholder
+        safeDest(dest, nPath.resolve(dest, `en/${name}/${ref}`)), // use en as a placeholder
         options
       );
 
