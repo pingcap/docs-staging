@@ -130,7 +130,7 @@ tidb-operator-6c98b57cc8-ldbnr   1/1     Running   0          2m22s
 
 2. 部署 TiDB 集群：
 
-    方法一：使用以下命令创建一个包含 PD、TiKV 和 TiDB 组件的 TiDB 集群
+    将以下 YAML 文件分别保存为 `cluster.yaml`、`pd.yaml`、`tikv.yaml` 和 `tidb.yaml`，并放在同一个本地目录中：
 
     <SimpleTab>
     <div label="Cluster">
@@ -144,10 +144,6 @@ tidb-operator-6c98b57cc8-ldbnr   1/1     Running   0          2m22s
       name: basic
       namespace: db
     spec: {}
-    ```
-
-    ```shell
-    kubectl apply -f cluster.yaml --server-side
     ```
 
     </div>
@@ -171,16 +167,12 @@ tidb-operator-6c98b57cc8-ldbnr   1/1     Running   0          2m22s
           annotations:
             author: pingcap
         spec:
-          version: v8.5.2
+          version: v8.5.8
           volumes:
           - name: data
             mounts:
             - type: data
             storage: 20Gi
-    ```
-
-    ```shell
-    kubectl apply -f pd.yaml --server-side
     ```
 
     </div>
@@ -204,16 +196,12 @@ tidb-operator-6c98b57cc8-ldbnr   1/1     Running   0          2m22s
           annotations:
             author: pingcap
         spec:
-          version: v8.5.2
+          version: v8.5.8
           volumes:
           - name: data
             mounts:
             - type: data
             storage: 100Gi
-    ```
-
-    ```shell
-    kubectl apply -f tikv.yaml --server-side
     ```
 
     </div>
@@ -237,23 +225,34 @@ tidb-operator-6c98b57cc8-ldbnr   1/1     Running   0          2m22s
           annotations:
             author: pingcap
         spec:
-          version: v8.5.2
-    ```
-
-    ```shell
-    kubectl apply -f tidb.yaml --server-side
+          version: v8.5.8
     ```
 
     </div>
     </SimpleTab>
 
-    方法二：将以上 YAML 文件保存到本地目录中，并使用以下命令一次性部署 TiDB 集群
+    准备好这 4 个 YAML 文件后，可以通过以下任一方式部署 TiDB 集群：
+
+    - 逐个应用这些文件：
+
+        ```shell
+        kubectl apply -f cluster.yaml --server-side
+        kubectl apply -f pd.yaml --server-side
+        kubectl apply -f tikv.yaml --server-side
+        kubectl apply -f tidb.yaml --server-side
+        ```
+
+    - 一次性应用目录中的全部文件：
+
+        ```shell
+        kubectl apply -f ./<directory> --server-side
+        ```
+
+3. 在应用完这 4 个 YAML 文件后，查看自定义资源和 Pod 的状态：
 
     ```shell
-    kubectl apply -f ./<directory> --server-side
+    kubectl get cluster,pdgroup,tikvgroup,tidbgroup -n db
     ```
-
-3. 查看 Pod 状态：
 
     ```shell
     watch kubectl get pods -n db
@@ -271,7 +270,7 @@ tidb-operator-6c98b57cc8-ldbnr   1/1     Running   0          2m22s
 
     </details>
 
-    所有组件的 Pod 都启动后，每种类型组件（`pd`、`tikv` 和 `tidb`）都会处于 Running 状态。此时，你可以按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 返回命令行，然后进行下一步。
+    `kubectl get cluster,pdgroup,tikvgroup,tidbgroup -n db` 用于确认自定义资源已经创建成功。所有组件的 Pod 都启动后，每种类型的组件（`pd`、`tikv` 和 `tidb`）都会处于 Running 状态。如果执行 `watch kubectl get pods -n db` 时没有看到任何 Pod，请先检查是否已经应用了这 4 个 YAML 文件。此时，你可以按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 返回命令行，然后进行下一步。
 
 ## 第 4 步：连接 TiDB 集群
 
@@ -318,8 +317,12 @@ kubectl port-forward -n db svc/tidb-tidb 14000:4000 > pf14000.out &
 ### 连接 TiDB 服务
 
 ```shell
-mysql --comments -h 127.0.0.1 -P 14000 -u root
+mysql --comments -h 127.0.0.1 -P 14000 -u root -p
 ```
+
+> **警告：**
+>
+> 客户端会提示输入密码。对于新创建的快速上手集群，只有在隔离环境中通过本机回环地址进行端口转发连接时，才能直接按 **Enter** 键使用初始空密码。当 `root` 用户尚未设置密码时，请勿通过 `NodePort` 或 `LoadBalancer` 暴露此集群。在允许任何外部访问之前，请通过当前可信连接为 `root` 设置高强度密码，并为应用创建最小权限用户。同时，请完成[访问 TiDB 的安全前置条件](access-tidb.md#安全前置条件)。后续连接请继续使用 `-p` 选项，由客户端提示输入密码，避免将密码放入命令行。
 
 <details>
 <summary>点击查看期望输出</summary>
@@ -327,7 +330,7 @@ mysql --comments -h 127.0.0.1 -P 14000 -u root
 ```
 Welcome to the MariaDB monitor.  Commands end with ; or \g.
 Your MySQL connection id is 178505
-Server version: 8.0.11-TiDB-v8.5.2 TiDB Server (Apache License 2.0) Community Edition, MySQL 8.0 compatible
+Server version: 8.0.11-TiDB-v8.5.8 TiDB Server (Apache License 2.0) Community Edition, MySQL 8.0 compatible
 
 Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
@@ -381,7 +384,7 @@ REPLICATIONSTATUS_STATEID: NULL
 ```sql
 mysql> select tidb_version()\G
 *************************** 1. row ***************************
-tidb_version(): Release Version: v8.5.2
+tidb_version(): Release Version: v8.5.8
 Edition: Community
 Git Commit Hash: 945d07c5d5c7a1ae212f6013adfb187f2de24b23
 Git Branch: HEAD

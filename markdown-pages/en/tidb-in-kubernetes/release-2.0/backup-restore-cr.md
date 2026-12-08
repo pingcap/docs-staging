@@ -15,7 +15,7 @@ To back up data for a TiDB cluster on Kubernetes, you can create a `Backup` cust
 
 * `.spec.toolImage`: the tool image used by `Backup`.
     - If the field is not specified or the value is empty, the `pingcap/br:${tikv_version}` image is used for backup by default.
-    - If the BR version is specified in this field, such as `.spec.toolImage: pingcap/br:v8.5.2`, the image of the specified version is used for backup.
+    - If the BR version is specified in this field, such as `.spec.toolImage: pingcap/br:v8.5.8`, the image of the specified version is used for backup.
     - If an image is specified without the version, such as `.spec.toolImage: private/registry/br`, the `private/registry/br:${tikv_version}` image is used for backup.
 
 * `.spec.backupType`: the backup type. This field is valid only when you use BR for backup. Currently, the following three types are supported, and this field can be combined with the `.spec.tableFilter` field to configure table filter rules:
@@ -197,7 +197,7 @@ To back up data for a TiDB cluster on Kubernetes, you can create a `Backup` cust
 
 To restore data to a TiDB cluster on Kubernetes, you can create a `Restore` CR object. For detailed restore process, refer to documents listed in [Restore data](backup-restore-overview.md#restore-data). This section introduces the fields in the `Restore` CR.
 
-* `.spec.toolImage`: the tools image used by `Restore`. For example, `spec.toolImage: pingcap/br:v8.5.2`. If not specified, `pingcap/br:${tikv_version}` is used for restoring by default.
+* `.spec.toolImage`: the tools image used by `Restore`. For example, `spec.toolImage: pingcap/br:v8.5.8`. If not specified, `pingcap/br:${tikv_version}` is used for restoring by default.
 
 * `.spec.backupType`: the restore type. This field is valid only when you use BR to restore data. Currently, the following three types are supported, and this field can be combined with the `.spec.tableFilter` field to configure table filter rules:
     * `full`: restore all databases in a TiDB cluster.

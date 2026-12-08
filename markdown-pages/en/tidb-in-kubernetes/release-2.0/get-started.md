@@ -130,7 +130,7 @@ To deploy a TiDB cluster, perform the following steps:
 
 2. Deploy the TiDB cluster.
 
-    Method 1: use the following command to create a TiDB cluster that includes PD, TiKV, and TiDB components
+    Save the following YAML files as `cluster.yaml`, `pd.yaml`, `tikv.yaml`, and `tidb.yaml` in the same local directory:
 
     <SimpleTab>
     <div label="Cluster">
@@ -144,10 +144,6 @@ To deploy a TiDB cluster, perform the following steps:
       name: basic
       namespace: db
     spec: {}
-    ```
-
-    ```shell
-    kubectl apply -f cluster.yaml --server-side
     ```
 
     </div>
@@ -171,16 +167,12 @@ To deploy a TiDB cluster, perform the following steps:
           annotations:
             author: pingcap
         spec:
-          version: v8.5.2
+          version: v8.5.8
           volumes:
           - name: data
             mounts:
             - type: data
             storage: 20Gi
-    ```
-
-    ```shell
-    kubectl apply -f pd.yaml --server-side
     ```
 
     </div>
@@ -204,16 +196,12 @@ To deploy a TiDB cluster, perform the following steps:
           annotations:
             author: pingcap
         spec:
-          version: v8.5.2
+          version: v8.5.8
           volumes:
           - name: data
             mounts:
             - type: data
             storage: 100Gi
-    ```
-
-    ```shell
-    kubectl apply -f tikv.yaml --server-side
     ```
 
     </div>
@@ -237,23 +225,34 @@ To deploy a TiDB cluster, perform the following steps:
           annotations:
             author: pingcap
         spec:
-          version: v8.5.2
-    ```
-
-    ```shell
-    kubectl apply -f tidb.yaml --server-side
+          version: v8.5.8
     ```
 
     </div>
     </SimpleTab>
 
-    Method 2: save the preceding YAML files to a local directory and deploy the TiDB cluster with a single command:
+    After all four YAML files are ready, deploy the TiDB cluster using one of the following methods:
+
+    - Apply the files one by one:
+
+        ```shell
+        kubectl apply -f cluster.yaml --server-side
+        kubectl apply -f pd.yaml --server-side
+        kubectl apply -f tikv.yaml --server-side
+        kubectl apply -f tidb.yaml --server-side
+        ```
+
+    - Apply all files in the directory at once:
+
+        ```shell
+        kubectl apply -f ./<directory> --server-side
+        ```
+
+3. After you apply all four YAML files, monitor the custom resources and Pods:
 
     ```shell
-    kubectl apply -f ./<directory> --server-side
+    kubectl get cluster,pdgroup,tikvgroup,tidbgroup -n db
     ```
-
-3. Monitor the status of Pod:
 
     ```shell
     watch kubectl get pods -n db
@@ -271,7 +270,7 @@ To deploy a TiDB cluster, perform the following steps:
 
     </details>
 
-    After all component Pods start, each component type (`pd`, `tikv`, and `tidb`) will be in the Running state. You can press <kbd>Ctrl</kbd>+<kbd>C</kbd> to return to the command line and proceed to the next step.
+    The `kubectl get cluster,pdgroup,tikvgroup,tidbgroup -n db` command confirms that the custom resources are created. After all component Pods start, each component type (`pd`, `tikv`, and `tidb`) is in the Running state. If `watch kubectl get pods -n db` does not show any Pods, check whether you have applied all four YAML files. You can press <kbd>Ctrl</kbd>+<kbd>C</kbd> to return to the command line and proceed to the next step.
 
 ## Step 4: Connect to TiDB
 
@@ -318,8 +317,12 @@ If port `14000` is already in use, you can use a different available port. The c
 ### Connect to the TiDB service
 
 ```shell
-mysql --comments -h 127.0.0.1 -P 14000 -u root
+mysql --comments -h 127.0.0.1 -P 14000 -u root -p
 ```
+
+> **Warning:**
+>
+> The client prompts for a password. For a newly created quick-start cluster, press **Enter** only when you are connecting through this loopback port-forward in an isolated environment. Do not expose the cluster through `NodePort` or `LoadBalancer` while `root` has no password. Before allowing any external access, set a strong `root` password from this trusted connection and create least-privileged application accounts. Also complete the [security prerequisites for accessing TiDB](access-tidb.md#security-prerequisites). Keep using the `-p` option for subsequent connections so the client prompts for the password instead of placing it on the command line.
 
 <details>
 <summary>Expected output</summary>
@@ -327,7 +330,7 @@ mysql --comments -h 127.0.0.1 -P 14000 -u root
 ```
 Welcome to the MariaDB monitor.  Commands end with ; or \g.
 Your MySQL connection id is 178505
-Server version: 8.0.11-TiDB-v8.5.2 TiDB Server (Apache License 2.0) Community Edition, MySQL 8.0 compatible
+Server version: 8.0.11-TiDB-v8.5.8 TiDB Server (Apache License 2.0) Community Edition, MySQL 8.0 compatible
 
 Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
@@ -381,7 +384,7 @@ REPLICATIONSTATUS_STATEID: NULL
 ```sql
 mysql> select tidb_version()\G
 *************************** 1. row ***************************
-tidb_version(): Release Version: v8.5.2
+tidb_version(): Release Version: v8.5.8
 Edition: Community
 Git Commit Hash: 945d07c5d5c7a1ae212f6013adfb187f2de24b23
 Git Branch: HEAD

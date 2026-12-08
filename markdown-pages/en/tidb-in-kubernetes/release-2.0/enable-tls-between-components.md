@@ -372,7 +372,7 @@ metadata:
 spec:
   cluster:
     name: ${cluster_name}
-  version: v8.5.2
+  version: v8.5.8
   replicas: 3
   template:
     spec:
@@ -393,7 +393,7 @@ metadata:
 spec:
   cluster:
     name: ${cluster_name}
-  version: v8.5.2
+  version: v8.5.8
   replicas: 3
   template:
     spec:
@@ -414,7 +414,7 @@ metadata:
 spec:
   cluster:
     name: ${cluster_name}
-  version: v8.5.2
+  version: v8.5.8
   replicas: 1
   template:
     spec:
