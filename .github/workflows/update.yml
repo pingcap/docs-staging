@@ -212,6 +212,11 @@ jobs:
           yarn download:dm:all
           yarn download:tidb-operator:all
 
+      - name: Sync shared console docs to Filesystem
+        run: |
+          node scripts/sync-shared-console-docs-to-filesystem.test.js
+          node scripts/sync-shared-console-docs-to-filesystem.js
+
       - name: Sync tooltip terms
         if: ${{ inputs.repo == 'pingcap/docs' && inputs.branch == 'master' }}
         env:
