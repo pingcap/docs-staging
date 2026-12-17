@@ -11,29 +11,49 @@ TiDB Cloud charges according to the resources that you consume.
 
 ### Pricing for TiDB Cloud Dedicated
 
+<CustomContent language="en,zh">
+
 See [TiDB Cloud Dedicated Pricing Details](https://www.pingcap.com/tidb-dedicated-pricing-details/).
+
+</CustomContent>
+
+<CustomContent language="ja">
+
+See [TiDB Cloud Dedicated Pricing Details](https://pingcap.co.jp/tidb-dedicated-pricing-details/).
+
+</CustomContent>
 
 ### Pricing for TiDB Cloud Starter {#pricing-for-starter}
 
+<CustomContent language="en,zh">
+
 See [TiDB Cloud Starter Pricing Details](https://www.pingcap.com/tidb-cloud-starter-pricing-details/).
+
+</CustomContent>
+
+<CustomContent language="ja">
+
+See [TiDB Cloud Starter Pricing Details](https://pingcap.co.jp/tidb-cloud-starter-pricing-details/).
+
+</CustomContent>
 
 ### Pricing for TiDB Cloud Essential {#pricing-for-essential}
 
-For TiDB Cloud Essential, you are charged based on the number of provisioned Request Capacity Units (RCUs), **not** on the actual usage by your application. See [TiDB Cloud Essential Pricing Details](https://www.pingcap.com/tidb-cloud-essential-pricing-details/).
+For TiDB Cloud Essential, you are charged based on the number of provisioned Request Capacity Units (RCUs), **not** on the actual usage by your application. <CustomContent language="en,zh">See [TiDB Cloud Essential Pricing Details](https://www.pingcap.com/tidb-cloud-essential-pricing-details/).</CustomContent><CustomContent language="ja">See [TiDB Cloud Essential Pricing Details](https://pingcap.co.jp/tidb-cloud-essential-pricing-details/).</CustomContent>
 
 ### Pricing for TiDB Cloud Premium {#pricing-for-premium}
 
-For TiDB Cloud Premium, you are billed based on the actual [Request Capacity Unit (RCU)](/tidb-cloud/tidb-cloud-glossary.md#request-capacity-unit-rcu) consumption and the storage that you actually use, rather than the underlying backend nodes or provisioned disk size. See [TiDB Cloud Premium Pricing Details](https://www.pingcap.com/tidb-cloud-premium-pricing-details/).
+For TiDB Cloud Premium, you are billed based on the actual [Request Capacity Unit (RCU)](/tidb-cloud/tidb-cloud-glossary.md#request-capacity-unit-rcu) consumption and the storage that you actually use, rather than the underlying backend nodes or provisioned disk size. <CustomContent language="en,zh">See [TiDB Cloud Premium Pricing Details](https://www.pingcap.com/tidb-cloud-premium-pricing-details/).</CustomContent><CustomContent language="ja">See [TiDB Cloud Premium Pricing Details](https://pingcap.co.jp/tidb-cloud-premium-pricing-details/).</CustomContent>
 
 ### Pricing for TiDB Cloud BYOC {#pricing-for-byoc}
 
 TiDB Cloud BYOC costs include infrastructure charges paid directly to your cloud provider, a PingCAP BYOC service fee based on provisioned vCPU capacity, and a separate support fee. BYOC requires the [Enterprise support plan or higher](/tidb-cloud/connected-care-overview.md#connected-care).
 
-For pricing information about TiDB Cloud BYOC, [contact Sales](https://www.pingcap.com/contact-us/).
+For pricing information about TiDB Cloud BYOC, <CustomContent language="en,zh">[contact Sales](https://www.pingcap.com/contact-us/).</CustomContent><CustomContent language="ja">[contact Sales](https://pingcap.co.jp/contact-us/).</CustomContent>
 
 ### Pricing for TiDB Cloud Lake {#pricing-for-lake}
 
-For TiDB Cloud Lake, your costs consist of warehouse, storage, and cloud service fees. For details, see [TiDB Cloud Lake Pricing & Billing](https://docs.pingcap.com/tidbcloudlake/pricing-billing/).
+For TiDB Cloud Lake, your costs consist of warehouse, storage, and cloud service fees. <CustomContent language="en,zh">For details, see [TiDB Cloud Lake Pricing & Billing](https://docs.pingcap.com/tidbcloudlake/pricing-billing/).</CustomContent><CustomContent language="ja">For details, see [TiDB Cloud Lake Pricing & Billing](https://docs.pingcap.com/ja/tidbcloudlake/pricing-billing/).</CustomContent>
 
 ### Pricing for TiDB Cloud Filesystem
 
@@ -43,7 +63,7 @@ TiDB Cloud Filesystem uses pay-as-you-go pricing for reads, writes, storage, and
 
 If you are in the `Organization Owner` or `Organization Billing Manager` role of your organization, you can manage the invoice information of TiDB Cloud. Otherwise, skip this section.
 
-After you set up the payment method, TiDB Cloud will generate an invoice once your cost reaches a quota, which is $500 by default. If you want to raise the quota or receive one invoice per month, you can [contact our sales](https://www.pingcap.com/contact-us/).
+After you set up the payment method, TiDB Cloud will generate an invoice once your cost reaches a quota, which is $500 by default. If you want to raise the quota or receive one invoice per month, you can <CustomContent language="en,zh">[contact Sales](https://www.pingcap.com/contact-us/).</CustomContent><CustomContent language="ja">[contact Sales](https://pingcap.co.jp/contact-us/).</CustomContent>
 
 <CustomContent language="en,zh">
 
@@ -268,7 +288,17 @@ If you have agreed with our sales on a contract and received an email to review 
 3. On the **Billing** page, click the **Contract** tab.
 4. On the **Contract** tab, locate the contract you want to review, and then click **...** in the row of the contract.
 
+<CustomContent language="en,zh">
+
 To learn more about contracts, feel free to [contact our sales](https://www.pingcap.com/contact-us/).
+
+</CustomContent>
+
+<CustomContent language="ja">
+
+To learn more about contracts, feel free to [contact our sales](https://pingcap.co.jp/contact-us/).
+
+</CustomContent>
 
 ## Billing from cloud provider marketplace
 
