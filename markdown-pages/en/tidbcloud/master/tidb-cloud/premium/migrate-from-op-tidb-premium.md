@@ -271,7 +271,7 @@ If your organization cannot deploy CloudFormation stacks, create the access poli
 
 3. Copy the resulting Role ARN and enter it in the TiDB Cloud Premium or TiDB Cloud BYOC import wizard.
 
-4. Import data to TiDB Cloud Premium or TiDB Cloud BYOC by following [Import data from Amazon S3 into TiDB Cloud Premium or TiDB Cloud BYOC](/tidb-cloud/premium/import-from-s3-premium.md).
+4. Import data to TiDB Cloud Premium or TiDB Cloud BYOC by following [Import CSV Files from Cloud Storage into TiDB Cloud Premium or TiDB Cloud BYOC](/tidb-cloud/premium/import-csv-files-premium.md).
 
 ## Replicate incremental data
 
