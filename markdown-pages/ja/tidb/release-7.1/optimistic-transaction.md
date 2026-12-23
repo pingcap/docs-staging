@@ -82,24 +82,24 @@ tidb_retry_limit = 10
 
 1.  セッションレベル:
 
-
+    
     ```sql
     SET tidb_disable_txn_auto_retry = OFF;
     ```
 
-
+    
     ```sql
     SET tidb_retry_limit = 10;
     ```
 
 2.  グローバルレベル:
 
-
+    
     ```sql
     SET GLOBAL tidb_disable_txn_auto_retry = OFF;
     ```
 
-
+    
     ```sql
     SET GLOBAL tidb_retry_limit = 10;
     ```

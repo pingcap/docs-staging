@@ -70,7 +70,7 @@ AsOfClause ::=
 **ロックオプションを選択:**
 
 ```ebnf+diagram
-SelectLockOpt ::=
+SelectLockOpt ::= 
     ( ( 'FOR' 'UPDATE' ( 'OF' TableList )? 'NOWAIT'? )
 |   ( 'LOCK' 'IN' 'SHARE' 'MODE' ) )?
 

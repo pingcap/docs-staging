@@ -71,7 +71,7 @@ TiFlash の分散storageおよびコンピューティングアーキテクチ�
         "And": {
             "Tags": [
                 {
-                    "Value": "tiflash_deleted",
+                    "Value": "tiflash_deleted", 
                     "Key": "true"
                 }
             ]

@@ -35,7 +35,7 @@ Prometheus インスタンスがデプロイされているときに引き続き
 
 1.  TiUPおよびTiUPクラスタをアップグレードします。
 
-
+    
     ```bash
     tiup update --self
     tiup update cluster --force
@@ -45,7 +45,7 @@ Prometheus インスタンスがデプロイされているときに引き続き
 
 3.  アップグレード後、既存のクラスターの場合、このクラスターを再起動してメトリック アドレスをレポートできます。 `CLUSTER_NAME`実際のクラスター名に置き換えます。
 
-
+    
     ```bash
     tiup cluster start CLUSTER_NAME
     ```
@@ -68,7 +68,7 @@ Web ページに`required component NgMonitoring is not started`表示されて�
 
 1.  TiUPクラスターのバージョンを確認します。 NgMonitoring は、 TiUP がv1.9.0 以降の場合にのみデプロイされます。
 
-
+    
     ```shell
     tiup cluster --version
     ```
@@ -83,7 +83,7 @@ Web ページに`required component NgMonitoring is not started`表示されて�
 
 2.  TiUPクラスターのバージョンが v1.9.0 より前の場合は、 TiUPとTiUPクラスターを最新バージョンにアップグレードします。
 
-
+    
     ```shell
     tiup update --all
     ```
@@ -92,7 +92,7 @@ Web ページに`required component NgMonitoring is not started`表示されて�
 
 1.  クラスター構成ファイルを編集モードで開きます。
 
-
+    
     ```shell
     tiup cluster edit-config ${cluster-name}
     ```
@@ -107,7 +107,7 @@ Web ページに`required component NgMonitoring is not started`表示されて�
 
 3.  プロメテウスをリロードします:
 
-
+    
     ```shell
     tiup cluster reload ${cluster-name} --role prometheus
     ```
