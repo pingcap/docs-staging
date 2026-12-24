@@ -270,7 +270,7 @@ SELECT @@global.tidb_gc_enable;
 
 3. 复制生成的 Role ARN，并将其填入 TiDB Cloud Premium 或 TiDB Cloud BYOC 导入向导中。
 
-4. 按照[从 Amazon S3 导入数据到 TiDB Cloud Premium 或 TiDB Cloud BYOC](/tidb-cloud/premium/import-from-s3-premium.md)中的说明，将数据导入到 TiDB Cloud Premium 或 TiDB Cloud BYOC。
+4. 按照[从云存储将 CSV 文件导入到 TiDB Cloud Premium 或 TiDB Cloud BYOC](/tidb-cloud/premium/import-csv-files-premium.md)中的说明，将数据导入到 TiDB Cloud Premium 或 TiDB Cloud BYOC。
 
 ## 复制增量数据 {#replicate-incremental-data}
 
