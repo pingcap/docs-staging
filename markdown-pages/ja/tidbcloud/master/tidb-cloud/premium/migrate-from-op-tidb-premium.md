@@ -271,7 +271,7 @@ TiDB Self-ManagedクラスターからAmazon S3にデータをエクスポート
 
 3. 生成されたロールARNをコピーし、 TiDB Cloud PremiumまたはTiDB Cloud BYOCインポートウィザードに入力します。
 
-4. [Amazon S3からTiDB Cloud PremiumまたはTiDB Cloud BYOCにデータをインポートする](/tidb-cloud/premium/import-from-s3-premium.md)の手順に従って、TiDB Cloud PremiumまたはTiDB Cloud BYOCにデータをインポートします。
+4. [クラウドストレージからCSVファイルをTiDB Cloud PremiumまたはTiDB Cloud BYOCにインポートする](/tidb-cloud/premium/import-csv-files-premium.md)の手順に従って、TiDB Cloud PremiumまたはTiDB Cloud BYOCにデータをインポートします。
 
 ## 増分データを複製する {#replicate-incremental-data}
 
