@@ -119,6 +119,8 @@ TiDB Cloud supports snapshot restore and point-in-time restore for your TiDB Clo
 
 TiDB Cloud supports restoring data to a new TiDB Cloud Starter or Essential instance.
 
+For an TiDB Cloud Essential instance running TiDB version `CLOUD.202603.x` or later and hosted on AWS, you can also restore a backup snapshot to a new TiDB Cloud Premium instance. For more information, see [Restore backups from a different plan type to Premium](https://docs.pingcap.com/tidbcloud/backup-and-restore-premium/?plan=premium#restore-backups-from-a-different-plan-type).
+
 ### Restore timeout
 
 The restore process typically completes within a few minutes. If the restore takes longer than three hours, it is automatically canceled and the new TiDB Cloud Starter or Essential instance is deleted, while the source instance remains unchanged.
