@@ -10,8 +10,7 @@
             "release-8.5",
             "release-8.1",
             "release-7.5",
-            "release-7.1",
-            "release-6.5"
+            "release-7.1"
           ]
         },
         "zh": {
@@ -21,8 +20,7 @@
             "release-8.5",
             "release-8.1",
             "release-7.5",
-            "release-7.1",
-            "release-6.5"
+            "release-7.1"
           ]
         },
         "ja": {
@@ -31,8 +29,7 @@
             "release-8.5",
             "release-8.1",
             "release-7.5",
-            "release-7.1",
-            "release-6.5"
+            "release-7.1"
           ]
         }
       },
@@ -74,6 +71,7 @@
         "v7.2",
         "v7.0",
         "v6.6",
+        "v6.5",
         "v6.4",
         "v6.3",
         "v6.2",
@@ -250,7 +248,8 @@
     "/ja/tidb/v5.4/*": "https://docs-archive.pingcap.com/ja/tidb/v5.4/*",
     "/ja/tidb/v6.1/*": "https://docs-archive.pingcap.com/ja/tidb/v6.1/*",
     "/ja/tidb/v6.2/*": "https://docs-archive.pingcap.com/ja/tidb/v6.2/*",
-    "/ja/tidb/v6.3/*": "https://docs-archive.pingcap.com/ja/tidb/v6.3/*"
+    "/ja/tidb/v6.3/*": "https://docs-archive.pingcap.com/ja/tidb/v6.3/*",
+    "/ja/tidb/v6.5/*": "https://docs-archive.pingcap.com/ja/tidb/v6.5/*"
   },
   "ignore": [
     ".circleci",
