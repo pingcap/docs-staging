@@ -14,6 +14,7 @@ TiDB Cloud Lake 是一种云原生解决方案，目前支持以下云服务提�
 | AWS            | US East (N. Virginia)    | us-east-1      |
 | AWS            | Asia Pacific (Singapore) | ap-southeast-1 |
 | AWS            | Asia Pacific (Mumbai)    | ap-south-1     |
+| AWS            | Europe (Frankfurt)       | eu-central-1   |
 | Alibaba Cloud  | Japan (Tokyo)            | ap-northeast-1 |
 | Alibaba Cloud  | Singapore                | ap-southeast-1 |
 
